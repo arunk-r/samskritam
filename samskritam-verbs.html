@@ -36,11 +36,16 @@
   button.primary { background: #2d6cdf; color: #fff; }
   button:disabled { opacity: .4; cursor: default; }
   button:hover:not(:disabled) { filter: brightness(0.96); }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .tabs button { flex: 1 1 120px; font-weight: 600; }
+  .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
+  .tabs button { font-weight: 600; font-size: 15px; padding: 10px 2px; white-space: nowrap; }
   .tabs button.active { background: #2d6cdf; color: #fff; }
   .short { display: none; }
   .hint { color: #8a92a3; font-size: 13px; margin-top: 16px; }
+  @media (max-width: 760px) {
+    .tabs .full { display: none; }
+    .tabs .short { display: inline; }
+    .tabs button { font-size: 12px; }
+  }
   @media (max-width: 600px) {
     body { padding: 0; }
     .card { height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; padding: 16px 12px; }
