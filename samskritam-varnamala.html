@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Samskrutam">
+<title>Samskrutam - Varnamala</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 16px;
+         background: #f4f6fa; font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif; color: #1d2330; }
+  .card { background: #fff; width: 100%; max-width: 760px; min-width: 0; box-sizing: border-box; height: calc(100vh - 32px); height: calc(100dvh - 32px); display: flex; flex-direction: column; border-radius: 14px; padding: 28px 26px;
+          box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: center; }
+  .count { color: #6b7385; font-size: 14px; margin-bottom: 14px; flex: 0 0 auto; }
+  .letter-box { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; margin-bottom: 18px; }
+  .letter { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 160px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+  .roman { color: #3b6e3b; font-size: 22px; font-weight: 600; min-height: 1.4em; margin-top: 8px; }
+  .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  button { font-size: 16px; padding: 10px 14px; min-width: 0; border: 0; border-radius: 8px; cursor: pointer;
+           background: #e7ebf3; color: #1d2330; }
+  button.primary { background: #2d6cdf; color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:hover:not(:disabled) { filter: brightness(0.96); }
+  .hint { color: #8a92a3; font-size: 13px; margin-top: 16px; }
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; padding: 16px 12px; }
+    .buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .buttons button { font-size: 13px; padding: 10px 2px; white-space: nowrap; }
+    .letter { font-size: 120px; }
+    .roman { font-size: 18px; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="count" id="count"></div>
+  <div class="letter-box" id="box">
+    <div class="letter" id="letter"></div>
+    <div class="roman" id="roman"></div>
+  </div>
+  <div class="buttons">
+    <button id="prev">&larr; Previous</button>
+    <button class="primary" id="show">Show</button>
+    <button class="primary" id="next">Next &rarr;</button>
+    <button id="restart">Restart</button>
+  </div>
+  <div class="hint">Say each letter aloud, then press Show. Keys: Space = Show, &rarr; = Next, &larr; = Previous.</div>
+</div>
+
+<script>
+// 14 vowels + anusvara + visarga, 33 consonants, 3 conjuncts. Each: [Devanagari, romanization].
+const LETTERS = [
+  ["अ","a"],["आ","ā"],["इ","i"],["ई","ī"],["उ","u"],["ऊ","ū"],["ऋ","ṛ"],["ॠ","ṝ"],["ऌ","ḷ"],["ॡ","ḹ"],["ए","e"],["ऐ","ai"],["ओ","o"],["औ","au"],["अं","aṃ"],["अः","aḥ"],
+  ["क","ka"],["ख","kha"],["ग","ga"],["घ","gha"],["ङ","ṅa"],
+  ["च","ca"],["छ","cha"],["ज","ja"],["झ","jha"],["ञ","ña"],
+  ["ट","ṭa"],["ठ","ṭha"],["ड","ḍa"],["ढ","ḍha"],["ण","ṇa"],
+  ["त","ta"],["थ","tha"],["द","da"],["ध","dha"],["न","na"],
+  ["प","pa"],["फ","pha"],["ब","ba"],["भ","bha"],["म","ma"],
+  ["य","ya"],["र","ra"],["ल","la"],["व","va"],["श","śa"],["ष","ṣa"],["स","sa"],["ह","ha"],
+  ["क्ष","kṣa"],["त्र","tra"],["ज्ञ","jña"]
+];
+
+// Fisher-Yates: random order, each letter exactly once per pass.
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+let index = 0;
+let revealed = false;
+
+const el = id => document.getElementById(id);
+
+function render() {
+  const [d, r] = LETTERS[index];
+  el("count").textContent = `${index + 1} / ${LETTERS.length}`;
+  el("letter").textContent = d;
+  el("roman").textContent = revealed ? r : "";
+  el("show").disabled = revealed;
+  el("prev").disabled = index === 0;
+  el("next").disabled = index === LETTERS.length - 1;
+}
+
+function showNext() { if (!revealed) { revealed = true; render(); } }
+function next() { if (index < LETTERS.length - 1) { index++; revealed = false; render(); } }
+function prev() { if (index > 0) { index--; revealed = false; render(); } }
+function restart() { shuffle(LETTERS); index = 0; revealed = false; render(); }
+
+el("show").addEventListener("click", showNext);
+el("box").addEventListener("click", showNext);
+el("next").addEventListener("click", next);
+el("prev").addEventListener("click", prev);
+el("restart").addEventListener("click", restart);
+
+document.addEventListener("keydown", e => {
+  if (e.key === " ") { e.preventDefault(); showNext(); }
+  else if (e.key === "ArrowRight") next();
+  else if (e.key === "ArrowLeft") prev();
+});
+
+shuffle(LETTERS);
+render();
+</script>
+</body>
+</html>
