@@ -5,64 +5,93 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Samskrutam">
-<title>Samskrutam - Verb forms</title>
+<title>Samskrutam - Study</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  body { margin: 0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 16px;
          background: #f4f6fa; font-family: "Segoe UI", system-ui, sans-serif; color: #1d2330; }
-  .card { background: #fff; width: min(620px, 94vw); border-radius: 14px; padding: 28px 26px;
+  .card { background: #fff; width: 100%; max-width: 760px; min-width: 0; box-sizing: border-box; height: calc(100vh - 32px); height: calc(100dvh - 32px); display: flex; flex-direction: column; border-radius: 14px; padding: 28px 26px;
           box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: center; }
   .count { color: #6b7385; font-size: 14px; margin-bottom: 14px; }
-  .english { font-size: 38px; font-weight: 600; margin: 6px 0 18px; min-height: 46px; }
-  .forms { text-align: left; min-height: 240px; margin-bottom: 18px; }
-  .form { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  .english { font-size: 38px; font-weight: 600; margin: 6px 0 18px; min-height: 2.6em; display: flex; align-items: center; justify-content: center; overflow-wrap: anywhere; }
+  .forms { text-align: left; margin-bottom: 18px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .form, .prompt { min-height: 64px; box-sizing: border-box; }
+  .form { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 12px;
           padding: 8px 12px; border-bottom: 1px solid #edf0f5; }
-  .form .label { color: #6b7385; font-size: 16px; flex: 0 0 190px; text-align: left; }
-  .form .deva { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 32px; font-weight: 700; }
-  .form .iast { color: #3b6e3b; font-size: 20px; flex: 0 0 170px; text-align: right; }
+  .form .label { color: #6b7385; font-size: 16px; text-align: left; overflow-wrap: anywhere; }
+  .form .deva { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 32px; font-weight: 700; overflow-wrap: anywhere; }
+  .form .iast { color: #3b6e3b; font-size: 20px; text-align: left; overflow-wrap: anywhere; }
   .form.present { background: #eef6ee; border-radius: 10px; padding: 14px 12px; border-bottom: 0; margin-bottom: 6px; }
   .form.present .label { font-weight: 700; color: #1d2330; font-size: 18px; }
-  .form.present .deva { font-size: 48px; }
-  .form.present .iast { font-size: 26px; font-weight: 700; }
-  .prompt { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px;
+  .form.present .deva { font-size: 40px; }
+  .form.present .iast { font-size: 24px; font-weight: 700; }
+  .prompt { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) minmax(0, 220px); align-items: center; gap: 12px; padding: 10px 12px;
             border-bottom: 1px solid #edf0f5; cursor: pointer; }
-  .prompt .label { color: #1d2330; font-size: 17px; font-weight: 600; flex: 0 0 190px; }
-  .prompt .question { color: #1d2330; font-size: 17px; flex: 1; }
-  .prompt .answer-box { flex: 0 0 240px; text-align: right; background: #fff7e0; border: 1px dashed #c9a227;
+  .prompt .label { color: #1d2330; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+  .prompt .question { color: #1d2330; font-size: 17px; overflow-wrap: anywhere; }
+  .prompt .answer-box { text-align: right; background: #fff7e0; border: 1px dashed #c9a227;
                         border-radius: 8px; padding: 6px 10px; color: #6b4e00; font-size: 17px; font-weight: 600; }
-  .buttons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  button { font-size: clamp(12px, 2.4vw, 16px); padding: clamp(6px, 1.2vw, 10px) clamp(6px, 1.4vw, 16px); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 0; border-radius: 8px; cursor: pointer;
+  .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  button { font-size: 16px; padding: 10px 14px; min-width: 0; border: 0; border-radius: 8px; cursor: pointer;
            background: #e7ebf3; color: #1d2330; }
   button.primary { background: #2d6cdf; color: #fff; }
   button:disabled { opacity: .4; cursor: default; }
   button:hover:not(:disabled) { filter: brightness(0.96); }
+  .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
+  .tabs button { font-weight: 600; font-size: 15px; padding: 10px 2px; white-space: nowrap; }
+  .tabs button.active { background: #2d6cdf; color: #fff; }
   .short { display: none; }
-  @media (max-width: 420px) { .full { display: none; } .short { display: inline; } }
   .hint { color: #8a92a3; font-size: 13px; margin-top: 16px; }
+  @media (max-width: 760px) {
+    .tabs .full { display: none; }
+    .tabs .short { display: inline; }
+    .tabs button { font-size: 12px; }
+  }
   @media (max-width: 600px) {
-    body { align-items: flex-start; }
-    .card { width: 100%; min-height: 100vh; border-radius: 0; box-shadow: none; padding: 20px 16px; box-sizing: border-box; }
-    .english { font-size: 30px; }
-    .form, .prompt { flex-direction: column; align-items: flex-start; gap: 4px; }
-    .form .label, .prompt .label, .prompt .question { flex: none; }
-    .form .iast { flex: none; text-align: left; font-size: 18px; }
-    .form .deva { font-size: 28px; }
-    .prompt .answer-box { flex: none; width: 100%; box-sizing: border-box; text-align: left; }
+    body { padding: 0; }
+    .card { height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; padding: 16px 12px; }
+    .tabs, .count, .english, .buttons { flex: 0 0 auto; }
+    .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; margin-bottom: 10px; }
+    .buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .tabs button, .buttons button { font-size: 13px; padding: 10px 2px; white-space: nowrap; }
+    .tabs button { font-size: 11px; padding: 10px 1px; }
+    .full { display: none; }
+    .short { display: inline; }
+    .english { font-size: 21px; line-height: 1.25; min-height: 0; margin: 4px 0 8px; }
+    .forms { flex: 1 1 0; min-height: 0; overflow-y: auto; margin-bottom: 12px; }
+    .form, .prompt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 6px 8px; min-height: 60px; }
+    .form .label, .prompt .label { flex: 0 1 auto; max-width: 48%; font-size: 14px; }
+    .form .deva { flex: 1 1 40%; font-size: 23px; }
+    .form .iast { flex: 1 1 100%; font-size: 15px; }
+    .form.present { padding: 8px; }
+    .form.present .label { font-size: 15px; }
+    .form.present .deva { font-size: 24px; }
+    .form.present .iast { font-size: 15px; }
+    .prompt .question { flex: 1 1 40%; font-size: 15px; }
+    .prompt .answer-box { flex: 1 1 100%; text-align: left; padding: 4px 8px; font-size: 15px; }
     .hint { display: none; }
   }
 </style>
 </head>
 <body>
 <div class="card">
+  <div class="tabs">
+    <button id="tab-words" class="active">Words</button>
+    <button id="tab-rel"><span class="full">Relationships</span><span class="short">Kin</span></button>
+    <button id="tab-time">Time</button>
+    <button id="tab-pron"><span class="full">Pronouns</span><span class="short">Pron.</span></button>
+    <button id="tab-num">Numbers</button>
+    <button id="tab-body">Body</button>
+  </div>
   <div class="count" id="count"></div>
   <div class="english" id="english"></div>
   <div class="forms" id="forms"></div>
   <div class="buttons">
     <button id="prev"><span class="full">&larr; Previous</span><span class="short">&larr; Prev</span></button>
     <button class="primary" id="show"><span class="full">Show next form</span><span class="short">Show</span></button>
-    <button class="primary" id="next"><span class="full">Next verb &rarr;</span><span class="short">Next &rarr;</span></button>
+    <button class="primary" id="next"><span class="full">Next &rarr;</span><span class="short">Next &rarr;</span></button>
     <button id="restart"><span class="full">Restart</span><span class="short">Restart</span></button>
   </div>
-  <div class="hint">Say each form aloud, then press Show for the next one. Keys: Space = Show next, &rarr; = Next verb, &larr; = Previous verb.</div>
+  <div class="hint">Say each form aloud, then press Show for the next one. Keys: Space = Show next, &rarr; = Next card, &larr; = Previous card.</div>
 </div>
 
 <script>
@@ -83,46 +112,46 @@ const FORM_LABELS = [
 const ACTIVE_FORMS = 6;
 
 const VERBS = [
-  { en: "goes", f: [["गच्छति","gachChati"],["गच्छामि","gachChAmi"],["गच्छामः","gachChAmaH"],["गच्छतु","gachChatu"],["गतवान्","gatavAn"],["गतवती","gatavatii"],["गमिष्यति","gamiShyati"],["गत्वा","gatvA"],["गन्तुम्","gantum"]] },
-  { en: "comes", f: [["आगच्छति","AgachChati"],["आगच्छामि","AgachChAmi"],["आगच्छामः","AgachChAmaH"],["आगच्छतु","AgachChatu"],["आगतवान्","AgatavAn"],["आगतवती","Agatavatii"],["आगमिष्यति","AgamiShyati"],["आगत्य","Agatya"],["आगन्तुम्","Agantum"]] },
-  { en: "reads", f: [["पठति","paThati"],["पठामि","paThAmi"],["पठामः","paThAmaH"],["पठतु","paThatu"],["पठितवान्","paThitavAn"],["पठितवती","paThitavatii"],["पठिष्यति","paThiShyati"],["पठित्वा","paThitvA"],["पठितुम्","paThitum"]] },
-  { en: "plays", f: [["क्रीडति","kriiDati"],["क्रीडामि","kriiDAmi"],["क्रीडामः","kriiDAmaH"],["क्रीडतु","kriiDatu"],["क्रीडितवान्","kriiDitavAn"],["क्रीडितवती","kriiDitavatii"],["क्रीडिष्यति","kriiDiShyati"],["क्रीडित्वा","kriiDitvA"],["क्रीडितुम्","kriiDitum"]] },
-  { en: "writes", f: [["लिखति","likhati"],["लिखामि","likhAmi"],["लिखामः","likhAmaH"],["लिखतु","likhatu"],["लिखितवान्","likhitavAn"],["लिखितवती","likhitavatii"],["लेखिष्यति","lekhiShyati"],["लिखित्वा","likhitvA"],["लेखितुम्","lekhitum"]] },
-  { en: "eats", f: [["खादति","khAdati"],["खादामि","khAdAmi"],["खादामः","khAdAmaH"],["खादतु","khAdatu"],["खादितवान्","khAditavAn"],["खादितवती","khAditavatii"],["खादिष्यति","khAdiShyati"],["खादित्वा","khAditvA"],["खादितुम्","khAditum"]] },
-  { en: "drinks", f: [["पिबति","pibati"],["पिबामि","pibAmi"],["पिबामः","pibAmaH"],["पिबतु","pibatu"],["पीतवान्","piitavAn"],["पीतवती","piitavatii"],["पास्यति","pAsyati"],["पीत्वा","piitvA"],["पातुम्","pAtum"]] },
-  { en: "stands", f: [["उत्तिष्ठति","uttiShThati"],["उत्तिष्ठामि","uttiShThAmi"],["उत्तिष्ठामः","uttiShThAmaH"],["उत्तिष्ठतु","uttiShThatu"],["उत्थितवान्","utthitavAn"],["उत्थितवती","utthitavatii"],["उत्थास्यति","utthAsyati"],["उत्थाय","utthAya"],["उत्थातुम्","utthAtum"]] },
-  { en: "sits", f: [["उपविशति","upavishati"],["उपविशामि","upavishAmi"],["उपविशामः","upavishAmaH"],["उपविशतु","upavishatu"],["उपविष्टवान्","upaviShTavAn"],["उपविष्टवती","upaviShTavatii"],["उपवेक्ष्यति","upavekShyati"],["उपविश्य","upavishya"],["उपवेष्टुम्","upaveShTum"]] },
-  { en: "speaks", f: [["वदति","vadati"],["वदामि","vadAmi"],["वदामः","vadAmaH"],["वदतु","vadatu"],["उक्तवान्","uktavAn"],["उक्तवती","uktavatii"],["वदिष्यति","vadiShyati"],["उक्त्वा","uktvA"],["वक्तुम्","vakttum"]] },
-  { en: "gives", f: [["ददाति","dadAti"],["ददामि","dadAmi"],["दद्मः","dadmaH"],["ददातु","dadAtu"],["दत्तवान्","dattavAn"],["दत्तवती","dattavatii"],["दास्यति","dAsyati"],["दत्त्वा","dattvA"],["दातुम्","dAtum"]] },
-  { en: "sees", f: [["पश्यति","pashyati"],["पश्यामि","pashyAmi"],["पश्यामः","pashyAmaH"],["पश्यतु","pashyatu"],["दृष्टवान्","dRRiShTavAn"],["दृष्टवती","dRRiShTavatii"],["द्रक्ष्यति","drakShyati"],["दृष्ट्वा","dRRiShTvA"],["द्रष्टुम्","draShTum"]] },
-  { en: "does", f: [["करोति","karoti"],["करोमि","karomi"],["कुर्मः","kurmaH"],["करोतु","karotu"],["कृतवान्","kRRitavAn"],["कृतवती","kRRitavatii"],["करिष्यति","kariShyati"],["कृत्वा","kRRitvA"],["कर्तुम्","kartum"]] },
-  { en: "asks", f: [["पृच्छति","pRRichChati"],["पृच्छामि","pRRichChAmi"],["पृच्छामः","pRRichChAmaH"],["पृच्छतु","pRRichChatu"],["पृष्टवान्","pRRiShTavAn"],["पृष्टवती","pRRiShTavatii"],["प्रक्ष्यति","prakShyati"],["पृष्ट्वा","pRRiShTvA"],["प्रष्टुम्","praShTum"]] },
-  { en: "meets", f: [["मिलति","milati"],["मिलामि","milAmi"],["मिलामः","milAmaH"],["मिलतु","milatu"],["मिलितवान्","militavAn"],["मिलितवती","militavatii"],["मेलिष्यति","meliShyati"],["मिलित्वा","militvA"],["मेलितुम्","melitum"]] },
-  { en: "laughs", f: [["हसति","hasati"],["हसामि","hasAmi"],["हसामः","hasAmaH"],["हसतु","hasatu"],["हसितवान्","hasitavAn"],["हसितवती","hasitavatii"],["हसिष्यति","hasiShyati"],["हसित्वा","hasitvA"],["हसितुम्","hasitum"]] },
-  { en: "runs", f: [["धावति","dhAvati"],["धावामि","dhAvAmi"],["धावामः","dhAvAmaH"],["धावतु","dhAvatu"],["धावितवान्","dhAvitavAn"],["धावितवती","dhAvitavatii"],["धाविष्यति","dhAviShyati"],["धावित्वा","dhAvitvA"],["धावितुम्","dhAvitum"]] },
-  { en: "falls", f: [["पतति","patati"],["पतामि","patAmi"],["पतामः","patAmaH"],["पततु","patatu"],["पतितवान्","patitavAn"],["पतितवती","patitavatii"],["पतिष्यति","patiShyati"],["पतित्वा","patitvA"],["पतितुम्","patitum"]] },
-  { en: "carries", f: [["नयति","nayati"],["नयामि","nayAmi"],["नयामः","nayAmaH"],["नयतु","nayatu"],["नीतवान्","niitavAn"],["नीतवती","niitavatii"],["नेष्यति","neShyati"],["नीत्वा","niitvA"],["नेतुम्","netum"]] },
-  { en: "brings", f: [["आनयति","Anayati"],["आनयामि","AnayAmi"],["आनयामः","AnayAmaH"],["आनयतु","Anayatu"],["आनीतवान्","AniitavAn"],["आनीतवती","Aniitavatii"],["आनेष्यति","AneShyati"],["आनीय","Aniiya"],["आनेतुम्","Anetum"]] },
-  { en: "condemns", f: [["निन्दति","nindati"],["निन्दामि","nindAmi"],["निन्दामः","nindAmaH"],["निन्दतु","nindatu"],["निन्दितवान्","ninditavAn"],["निन्दितवती","ninditavatii"],["निन्दिष्यति","nindiShyati"],["निन्दित्वा","ninditvA"],["निन्दितुम्","ninditum"]] },
-  { en: "remembers", f: [["स्मरति","smarati"],["स्मरामि","smarAmi"],["स्मरामः","smarAmaH"],["स्मरतु","smaratu"],["स्मृतवान्","smRRitavAn"],["स्मृतवती","smRRitavatii"],["स्मरिष्यति","smariShyati"],["स्मृत्वा","smRRitvA"],["स्मर्तुम्","smartum"]] },
-  { en: "leaves", f: [["त्यजति","tyajati"],["त्यजामि","tyajAmi"],["त्यजामः","tyajAmaH"],["त्यजतु","tyajatu"],["त्यक्तवान्","tyakttavAn"],["त्यक्तवती","tyakttavatii"],["त्यक्ष्यति","tyakShyati"],["त्यक्त्वा","tyaktvA"],["त्यक्तुम्","tyaktum"]] },
-  { en: "buys", f: [["क्रीणाति","kriiNAti"],["क्रीणामि","kriiNAmi"],["क्रीणीमः","kriiNImaH"],["क्रीणातु","kriiNAtu"],["क्रीतवान्","kriitavAn"],["क्रीतवती","kriitavatii"],["क्रेष्यति","kreShyati"],["क्रीत्वा","kriitvA"],["क्रेतुम्","kretum"]] },
-  { en: "knows", f: [["जानाति","jAnAti"],["जानामि","jAnAmi"],["जानीमः","jAnImaH"],["जानातु","jAnAtu"],["ज्ञातवान्","j~nAtavAn"],["ज्ञातवती","j~nAtavatii"],["ज्ञास्यति","j~nAsyati"],["ज्ञात्वा","j~nAtvA"],["ज्ञातुम्","j~nAtum"]] },
-  { en: "sleeps", f: [["निद्राति","nidrAti"],["निद्रामि","nidrAmi"],["निद्रामः","nidrAmaH"],["निद्रातु","nidrAtu"],["निद्राणवान्","nidrANavAn"],["निद्राणवती","nidrANavatii"],["निद्रास्यति","nidrAsyati"],["निद्राय","nidrAya"],["निद्रातुम्","nidrAtum"]] },
-  { en: "receives", f: [["स्वीकरोति","sviikaroti"],["स्वीकरोमि","sviikaromi"],["स्वीकुर्मः","sviikurmaH"],["स्वीकरोतु","sviikarotu"],["स्वीकृतवान्","sviikRRitavAn"],["स्वीकृतवती","sviikRRitavatii"],["स्वीकरिष्यति","sviikariShyati"],["स्वीकृत्य","sviikRRitya"],["स्वीकर्तुम्","sviikartum"]] },
-  { en: "hears", f: [["शृणोति","shRNoti"],["शृणोमि","shRNomi"],["शृणुमः","shRNumaH"],["शृणोतु","shRNotu"],["श्रुतवान्","shRutavAn"],["श्रुतवती","shRutavatii"],["श्रोष्यति","shroShyati"],["श्रुत्वा","shRutvA"],["श्रोतुम्","shrotum"]] },
-  { en: "holds", f: [["गृह्णाति","gRRihNAti"],["गृह्णामि","gRRihNAmi"],["गृह्णीमः","gRRihNImaH"],["गृह्णातु","gRRihNAtu"],["गृहीतवान्","gRRihiitavAn"],["गृहीतवती","gRRihiitavatii"],["ग्रहीष्यति","grahiiShyati"],["गृहीत्वा","gRRihiitvA"],["ग्रहीतुम्","grahiitum"]] },
-  { en: "cries", f: [["रोदिति","roditi"],["रोदिमि","rodimi"],["रुदिमः","rudimaH"],["रोदितु","roditu"],["रुदितवान्","ruditavAn"],["रुदितवती","ruditavatii"],["रोदिष्यति","rodiShyati"],["रुदित्वा","ruditvA"],["रोदितुम्","roditum"]] },
-  { en: "worships", f: [["पूजयति","pUjayati"],["पूजयामि","pUjayAmi"],["पूजयामः","pUjayAmaH"],["पूजयतु","pUjayatu"],["पूजितवान्","pUjitavAn"],["पूजितवती","pUjitavatii"],["पूजयिष्यति","pUjayiShyati"],["पूजयित्वा","pUjayitvA"],["पूजयितुम्","pUjayitum"]] },
-  { en: "sends", f: [["प्रेषयति","preShayati"],["प्रेषयामि","preShayAmi"],["प्रेषयामः","preShayAmaH"],["प्रेषयतु","preShayatu"],["प्रेषितवान्","preShitavAn"],["प्रेषितवती","preShitavatii"],["प्रेषयिष्यति","preShayiShyati"],["प्रेषयित्वा","preShayitvaa"],["प्रेषयितुम्","preShayitum"]] },
-  { en: "washes", f: [["प्रक्षालयति","prakShAlayati"],["प्रक्षालयामि","prakShAlayAmi"],["प्रक्षालयामः","prakShAlayAmaH"],["प्रक्षालयतु","prakShAlayatu"],["प्रक्षालितवान्","prakShAlitavAn"],["प्रक्षालितवती","prakShAlitavatii"],["प्रक्षालयिष्यति","prakShAlayiShyati"],["प्रक्षाल्य","prakShAlya"],["प्रक्षालयितुम्","prakShAlayitum"]] },
-  { en: "puts", f: [["स्थापयति","sthApayati"],["स्थापयामि","sthApayAmi"],["स्थापयामः","sthApayAmaH"],["स्थापयतु","sthApayatu"],["स्थापितवान्","sthApitavAn"],["स्थापितवती","sthApitavatii"],["स्थापयिष्यति","sthApayiShyati"],["स्थापयित्वा","sthApayitvA"],["स्थापयितुम्","sthApayitum"]] },
-  { en: "indicates / suggests", f: [["सूचयति","suuchayati"],["सूचयामि","suuchayAmi"],["सूचयामः","suuchayAmaH"],["सूचयतु","suuchayatu"],["सूचितवान्","suuchitavAn"],["सूचितवती","suuchitavatii"],["सूचयिष्यति","suuchayiShyati"],["सूचयित्वा","suuchayitvA"],["सूचयितुम्","suuchayitum"]] },
-  { en: "scolds", f: [["तर्जयति","tarjayati"],["तर्जयामि","tarjayAmi"],["तर्जयामः","tarjayAmaH"],["तर्जयतु","tarjayatu"],["तर्जितवान्","tarjitavAn"],["तर्जितवती","tarjitavatii"],["तर्जयिष्यति","tarjayiShyati"],["तर्जयित्वा","tarjayitvA"],["तर्जयितुम्","tarjayitum"]] },
-  { en: "calls", f: [["आह्वयति","Ahvayati"],["आह्वयामि","AhvayAmi"],["आह्वयामः","AhvayAmaH"],["आह्वयतु","Ahvayatu"],["आहूतवान्","AhuutavAn"],["आहूतवती","Ahuutavatii"],["आह्वास्यति","AhvAsyati"],["आहूय","Ahuuya"],["आह्वातुम्","AhvAtum"]] },
-  { en: "likes", f: [["इच्छति","ichChati"],["इच्छामि","ichChAmi"],["इच्छामः","ichChAmaH"],["इच्छतु","ichChatu"],["इष्टवान्","iShTavAn"],["इष्टवती","iShTavatii"],["एषिष्यति","eShiShyati"],["इष्ट्वा","iShTvA"],["एष्टुम्","eShTum"]] },
-  { en: "is (to be)", f: [["अस्ति","asti"],["अस्मि","asmi"],["स्मः","smaH"],["अस्तु","astu"],["आसीत्","Asiit"],["आसीत्","Asiit"],["भविष्यति","bhaviShyati"],["भूत्वा","bhuutvA"],["भवितुम्","bhavitum"]] },
-  { en: "becomes (to be)", f: [["भवति","bhavati"],["भवामि","bhavAmi"],["भवामः","bhavAmaH"],["भवतु","bhavatu"],["अभवत्","abhavat"],["अभवत्","abhavat"],["भविष्यति","bhaviShyati"],["भूत्वा","bhuutvA"],["भवितुम्","bhavitum"]] }
+  { en: "goes", f: [["गच्छति","gacchati"],["गच्छामि","gacchāmi"],["गच्छामः","gacchāmaḥ"],["गच्छतु","gacchatu"],["गतवान्","gatavān"],["गतवती","gatavatī"],["गमिष्यति","gamiṣyati"],["गत्वा","gatvā"],["गन्तुम्","gantum"]] },
+  { en: "comes", f: [["आगच्छति","āgacchati"],["आगच्छामि","āgacchāmi"],["आगच्छामः","āgacchāmaḥ"],["आगच्छतु","āgacchatu"],["आगतवान्","āgatavān"],["आगतवती","āgatavatī"],["आगमिष्यति","āgamiṣyati"],["आगत्य","āgatya"],["आगन्तुम्","āgantum"]] },
+  { en: "reads", f: [["पठति","paṭhati"],["पठामि","paṭhāmi"],["पठामः","paṭhāmaḥ"],["पठतु","paṭhatu"],["पठितवान्","paṭhitavān"],["पठितवती","paṭhitavatī"],["पठिष्यति","paṭhiṣyati"],["पठित्वा","paṭhitvā"],["पठितुम्","paṭhitum"]] },
+  { en: "plays", f: [["क्रीडति","krīḍati"],["क्रीडामि","krīḍāmi"],["क्रीडामः","krīḍāmaḥ"],["क्रीडतु","krīḍatu"],["क्रीडितवान्","krīḍitavān"],["क्रीडितवती","krīḍitavatī"],["क्रीडिष्यति","krīḍiṣyati"],["क्रीडित्वा","krīḍitvā"],["क्रीडितुम्","krīḍitum"]] },
+  { en: "writes", f: [["लिखति","likhati"],["लिखामि","likhāmi"],["लिखामः","likhāmaḥ"],["लिखतु","likhatu"],["लिखितवान्","likhitavān"],["लिखितवती","likhitavatī"],["लेखिष्यति","lekhiṣyati"],["लिखित्वा","likhitvā"],["लेखितुम्","lekhitum"]] },
+  { en: "eats", f: [["खादति","khādati"],["खादामि","khādāmi"],["खादामः","khādāmaḥ"],["खादतु","khādatu"],["खादितवान्","khāditavān"],["खादितवती","khāditavatī"],["खादिष्यति","khādiṣyati"],["खादित्वा","khāditvā"],["खादितुम्","khāditum"]] },
+  { en: "drinks", f: [["पिबति","pibati"],["पिबामि","pibāmi"],["पिबामः","pibāmaḥ"],["पिबतु","pibatu"],["पीतवान्","pītavān"],["पीतवती","pītavatī"],["पास्यति","pāsyati"],["पीत्वा","pītvā"],["पातुम्","pātum"]] },
+  { en: "stands", f: [["उत्तिष्ठति","uttiṣṭhati"],["उत्तिष्ठामि","uttiṣṭhāmi"],["उत्तिष्ठामः","uttiṣṭhāmaḥ"],["उत्तिष्ठतु","uttiṣṭhatu"],["उत्थितवान्","utthitavān"],["उत्थितवती","utthitavatī"],["उत्थास्यति","utthāsyati"],["उत्थाय","utthāya"],["उत्थातुम्","utthātum"]] },
+  { en: "sits", f: [["उपविशति","upaviśati"],["उपविशामि","upaviśāmi"],["उपविशामः","upaviśāmaḥ"],["उपविशतु","upaviśatu"],["उपविष्टवान्","upaviṣṭavān"],["उपविष्टवती","upaviṣṭavatī"],["उपवेक्ष्यति","upavekṣyati"],["उपविश्य","upaviśya"],["उपवेष्टुम्","upaveṣṭum"]] },
+  { en: "speaks", f: [["वदति","vadati"],["वदामि","vadāmi"],["वदामः","vadāmaḥ"],["वदतु","vadatu"],["उक्तवान्","uktavān"],["उक्तवती","uktavatī"],["वदिष्यति","vadiṣyati"],["उक्त्वा","uktvā"],["वक्तुम्","vaktum"]] },
+  { en: "gives", f: [["ददाति","dadāti"],["ददामि","dadāmi"],["दद्मः","dadmaḥ"],["ददातु","dadātu"],["दत्तवान्","dattavān"],["दत्तवती","dattavatī"],["दास्यति","dāsyati"],["दत्त्वा","dattvā"],["दातुम्","dātum"]] },
+  { en: "sees", f: [["पश्यति","paśyati"],["पश्यामि","paśyāmi"],["पश्यामः","paśyāmaḥ"],["पश्यतु","paśyatu"],["दृष्टवान्","dṛṣṭavān"],["दृष्टवती","dṛṣṭavatī"],["द्रक्ष्यति","drakṣyati"],["दृष्ट्वा","dṛṣṭvā"],["द्रष्टुम्","draṣṭum"]] },
+  { en: "does", f: [["करोति","karoti"],["करोमि","karomi"],["कुर्मः","kurmaḥ"],["करोतु","karotu"],["कृतवान्","kṛtavān"],["कृतवती","kṛtavatī"],["करिष्यति","kariṣyati"],["कृत्वा","kṛtvā"],["कर्तुम्","kartum"]] },
+  { en: "asks", f: [["पृच्छति","pṛcchati"],["पृच्छामि","pṛcchāmi"],["पृच्छामः","pṛcchāmaḥ"],["पृच्छतु","pṛcchatu"],["पृष्टवान्","pṛṣṭavān"],["पृष्टवती","pṛṣṭavatī"],["प्रक्ष्यति","prakṣyati"],["पृष्ट्वा","pṛṣṭvā"],["प्रष्टुम्","praṣṭum"]] },
+  { en: "meets", f: [["मिलति","milati"],["मिलामि","milāmi"],["मिलामः","milāmaḥ"],["मिलतु","milatu"],["मिलितवान्","militavān"],["मिलितवती","militavatī"],["मेलिष्यति","meliṣyati"],["मिलित्वा","militvā"],["मेलितुम्","melitum"]] },
+  { en: "laughs", f: [["हसति","hasati"],["हसामि","hasāmi"],["हसामः","hasāmaḥ"],["हसतु","hasatu"],["हसितवान्","hasitavān"],["हसितवती","hasitavatī"],["हसिष्यति","hasiṣyati"],["हसित्वा","hasitvā"],["हसितुम्","hasitum"]] },
+  { en: "runs", f: [["धावति","dhāvati"],["धावामि","dhāvāmi"],["धावामः","dhāvāmaḥ"],["धावतु","dhāvatu"],["धावितवान्","dhāvitavān"],["धावितवती","dhāvitavatī"],["धाविष्यति","dhāviṣyati"],["धावित्वा","dhāvitvā"],["धावितुम्","dhāvitum"]] },
+  { en: "falls", f: [["पतति","patati"],["पतामि","patāmi"],["पतामः","patāmaḥ"],["पततु","patatu"],["पतितवान्","patitavān"],["पतितवती","patitavatī"],["पतिष्यति","patiṣyati"],["पतित्वा","patitvā"],["पतितुम्","patitum"]] },
+  { en: "carries", f: [["नयति","nayati"],["नयामि","nayāmi"],["नयामः","nayāmaḥ"],["नयतु","nayatu"],["नीतवान्","nītavān"],["नीतवती","nītavatī"],["नेष्यति","neṣyati"],["नीत्वा","nītvā"],["नेतुम्","netum"]] },
+  { en: "brings", f: [["आनयति","ānayati"],["आनयामि","ānayāmi"],["आनयामः","ānayāmaḥ"],["आनयतु","ānayatu"],["आनीतवान्","ānītavān"],["आनीतवती","ānītavatī"],["आनेष्यति","āneṣyati"],["आनीय","ānīya"],["आनेतुम्","ānetum"]] },
+  { en: "condemns", f: [["निन्दति","nindati"],["निन्दामि","nindāmi"],["निन्दामः","nindāmaḥ"],["निन्दतु","nindatu"],["निन्दितवान्","ninditavān"],["निन्दितवती","ninditavatī"],["निन्दिष्यति","nindiṣyati"],["निन्दित्वा","ninditvā"],["निन्दितुम्","ninditum"]] },
+  { en: "remembers", f: [["स्मरति","smarati"],["स्मरामि","smarāmi"],["स्मरामः","smarāmaḥ"],["स्मरतु","smaratu"],["स्मृतवान्","smṛtavān"],["स्मृतवती","smṛtavatī"],["स्मरिष्यति","smariṣyati"],["स्मृत्वा","smṛtvā"],["स्मर्तुम्","smartum"]] },
+  { en: "leaves", f: [["त्यजति","tyajati"],["त्यजामि","tyajāmi"],["त्यजामः","tyajāmaḥ"],["त्यजतु","tyajatu"],["त्यक्तवान्","tyaktavān"],["त्यक्तवती","tyaktavatī"],["त्यक्ष्यति","tyakṣyati"],["त्यक्त्वा","tyaktvā"],["त्यक्तुम्","tyaktum"]] },
+  { en: "buys", f: [["क्रीणाति","krīṇāti"],["क्रीणामि","krīṇāmi"],["क्रीणीमः","krīṇīmaḥ"],["क्रीणातु","krīṇātu"],["क्रीतवान्","krītavān"],["क्रीतवती","krītavatī"],["क्रेष्यति","kreṣyati"],["क्रीत्वा","krītvā"],["क्रेतुम्","kretum"]] },
+  { en: "knows", f: [["जानाति","jānāti"],["जानामि","jānāmi"],["जानीमः","jānīmaḥ"],["जानातु","jānātu"],["ज्ञातवान्","jñātavān"],["ज्ञातवती","jñātavatī"],["ज्ञास्यति","jñāsyati"],["ज्ञात्वा","jñātvā"],["ज्ञातुम्","jñātum"]] },
+  { en: "sleeps", f: [["निद्राति","nidrāti"],["निद्रामि","nidrāmi"],["निद्रामः","nidrāmaḥ"],["निद्रातु","nidrātu"],["निद्राणवान्","nidrāṇavān"],["निद्राणवती","nidrāṇavatī"],["निद्रास्यति","nidrāsyati"],["निद्राय","nidrāya"],["निद्रातुम्","nidrātum"]] },
+  { en: "receives", f: [["स्वीकरोति","svīkaroti"],["स्वीकरोमि","svīkaromi"],["स्वीकुर्मः","svīkurmaḥ"],["स्वीकरोतु","svīkarotu"],["स्वीकृतवान्","svīkṛtavān"],["स्वीकृतवती","svīkṛtavatī"],["स्वीकरिष्यति","svīkariṣyati"],["स्वीकृत्य","svīkṛtya"],["स्वीकर्तुम्","svīkartum"]] },
+  { en: "hears", f: [["शृणोति","śṛṇoti"],["शृणोमि","śṛṇomi"],["शृणुमः","śṛṇumaḥ"],["शृणोतु","śṛṇotu"],["श्रुतवान्","śrutavān"],["श्रुतवती","śrutavatī"],["श्रोष्यति","śroṣyati"],["श्रुत्वा","śrutvā"],["श्रोतुम्","śrotum"]] },
+  { en: "holds", f: [["गृह्णाति","gṛhṇāti"],["गृह्णामि","gṛhṇāmi"],["गृह्णीमः","gṛhṇīmaḥ"],["गृह्णातु","gṛhṇātu"],["गृहीतवान्","gṛhītavān"],["गृहीतवती","gṛhītavatī"],["ग्रहीष्यति","grahīṣyati"],["गृहीत्वा","gṛhītvā"],["ग्रहीतुम्","grahītum"]] },
+  { en: "cries", f: [["रोदिति","roditi"],["रोदिमि","rodimi"],["रुदिमः","rudimaḥ"],["रोदितु","roditu"],["रुदितवान्","ruditavān"],["रुदितवती","ruditavatī"],["रोदिष्यति","rodiṣyati"],["रुदित्वा","ruditvā"],["रोदितुम्","roditum"]] },
+  { en: "worships", f: [["पूजयति","pūjayati"],["पूजयामि","pūjayāmi"],["पूजयामः","pūjayāmaḥ"],["पूजयतु","pūjayatu"],["पूजितवान्","pūjitavān"],["पूजितवती","pūjitavatī"],["पूजयिष्यति","pūjayiṣyati"],["पूजयित्वा","pūjayitvā"],["पूजयितुम्","pūjayitum"]] },
+  { en: "sends", f: [["प्रेषयति","preṣayati"],["प्रेषयामि","preṣayāmi"],["प्रेषयामः","preṣayāmaḥ"],["प्रेषयतु","preṣayatu"],["प्रेषितवान्","preṣitavān"],["प्रेषितवती","preṣitavatī"],["प्रेषयिष्यति","preṣayiṣyati"],["प्रेषयित्वा","preṣayitvā"],["प्रेषयितुम्","preṣayitum"]] },
+  { en: "washes", f: [["प्रक्षालयति","prakṣālayati"],["प्रक्षालयामि","prakṣālayāmi"],["प्रक्षालयामः","prakṣālayāmaḥ"],["प्रक्षालयतु","prakṣālayatu"],["प्रक्षालितवान्","prakṣālitavān"],["प्रक्षालितवती","prakṣālitavatī"],["प्रक्षालयिष्यति","prakṣālayiṣyati"],["प्रक्षाल्य","prakṣālya"],["प्रक्षालयितुम्","prakṣālayitum"]] },
+  { en: "puts", f: [["स्थापयति","sthāpayati"],["स्थापयामि","sthāpayāmi"],["स्थापयामः","sthāpayāmaḥ"],["स्थापयतु","sthāpayatu"],["स्थापितवान्","sthāpitavān"],["स्थापितवती","sthāpitavatī"],["स्थापयिष्यति","sthāpayiṣyati"],["स्थापयित्वा","sthāpayitvā"],["स्थापयितुम्","sthāpayitum"]] },
+  { en: "indicates / suggests", f: [["सूचयति","sūcayati"],["सूचयामि","sūcayāmi"],["सूचयामः","sūcayāmaḥ"],["सूचयतु","sūcayatu"],["सूचितवान्","sūcitavān"],["सूचितवती","sūcitavatī"],["सूचयिष्यति","sūcayiṣyati"],["सूचयित्वा","sūcayitvā"],["सूचयितुम्","sūcayitum"]] },
+  { en: "scolds", f: [["तर्जयति","tarjayati"],["तर्जयामि","tarjayāmi"],["तर्जयामः","tarjayāmaḥ"],["तर्जयतु","tarjayatu"],["तर्जितवान्","tarjitavān"],["तर्जितवती","tarjitavatī"],["तर्जयिष्यति","tarjayiṣyati"],["तर्जयित्वा","tarjayitvā"],["तर्जयितुम्","tarjayitum"]] },
+  { en: "calls", f: [["आह्वयति","āhvayati"],["आह्वयामि","āhvayāmi"],["आह्वयामः","āhvayāmaḥ"],["आह्वयतु","āhvayatu"],["आहूतवान्","āhūtavān"],["आहूतवती","āhūtavatī"],["आह्वास्यति","āhvāsyati"],["आहूय","āhūya"],["आह्वातुम्","āhvātum"]] },
+  { en: "likes", f: [["इच्छति","icchati"],["इच्छामि","icchāmi"],["इच्छामः","icchāmaḥ"],["इच्छतु","icchatu"],["इष्टवान्","iṣṭavān"],["इष्टवती","iṣṭavatī"],["एषिष्यति","eṣiṣyati"],["इष्ट्वा","iṣṭvā"],["एष्टुम्","eṣṭum"]] },
+  { en: "is (to be)", f: [["अस्ति","asti"],["अस्मि","asmi"],["स्मः","smaḥ"],["अस्तु","astu"],["आसीत्","āsīt"],["आसीत्","āsīt"],["भविष्यति","bhaviṣyati"],["भूत्वा","bhūtvā"],["भवितुम्","bhavitum"]] },
+  { en: "becomes (to be)", f: [["भवति","bhavati"],["भवामि","bhavāmi"],["भवामः","bhavāmaḥ"],["भवतु","bhavatu"],["अभवत्","abhavat"],["अभवत्","abhavat"],["भविष्यति","bhaviṣyati"],["भूत्वा","bhūtvā"],["भवितुम्","bhavitum"]] }
 ];
 
 // Fisher-Yates: random order, each verb exactly once per pass.
@@ -134,48 +163,230 @@ function shuffle(arr) {
   return arr;
 }
 
+const RELS = [
+  { en: "father", g: "Immediate family", f: [["पिता","pitā"]] },
+  { en: "mother", g: "Immediate family", f: [["माता","mātā"]] },
+  { en: "son", g: "Immediate family", f: [["पुत्र","putra"]] },
+  { en: "daughter", g: "Immediate family", f: [["पुत्री","putrī"]] },
+  { en: "brother", g: "Immediate family", f: [["भ्राता","bhrātā"]] },
+  { en: "elder brother", g: "Immediate family", f: [["अग्रज","agraja"]] },
+  { en: "younger brother", g: "Immediate family", f: [["अनुज","anuja"]] },
+  { en: "sister", g: "Immediate family", f: [["भगिनी","bhaginī"]] },
+  { en: "husband", g: "Immediate family", f: [["पति / भर्ता","pati / bhartā"]] },
+  { en: "wife", g: "Immediate family", f: [["पत्नी / भार्या","patnī / bhāryā"]] },
+  { en: "paternal grandfather", g: "Grandparents & grandchildren", f: [["पितामह","pitāmaha"]] },
+  { en: "paternal grandmother", g: "Grandparents & grandchildren", f: [["पितामही","pitāmahī"]] },
+  { en: "maternal grandfather", g: "Grandparents & grandchildren", f: [["मातामह","mātāmaha"]] },
+  { en: "maternal grandmother", g: "Grandparents & grandchildren", f: [["मातामही","mātāmahī"]] },
+  { en: "grandson", g: "Grandparents & grandchildren", f: [["पौत्र","pautra"]] },
+  { en: "granddaughter", g: "Grandparents & grandchildren", f: [["पौत्री","pautrī"]] },
+  { en: "great-grandfather", g: "Two levels up/down", f: [["प्रपितामह","prapitāmaha"]] },
+  { en: "great-grandmother", g: "Two levels up/down", f: [["प्रपितामही","prapitāmahī"]] },
+  { en: "great-grandson", g: "Two levels up/down", f: [["प्रपौत्र","prapautra"]] },
+  { en: "great-granddaughter", g: "Two levels up/down", f: [["प्रपौत्री","prapautrī"]] },
+  { en: "paternal uncle (father's younger brother)", g: "Uncles & aunts", f: [["पितृव्य","pitṛvya"]] },
+  { en: "maternal uncle", g: "Uncles & aunts", f: [["मातुल","mātula"]] },
+  { en: "paternal aunt", g: "Uncles & aunts", f: [["पितृष्वसा","pitṛṣvasā"]] },
+  { en: "maternal aunt", g: "Uncles & aunts", f: [["मातृष्वसा","mātṛṣvasā"]] },
+  { en: "father-in-law", g: "In-laws", f: [["श्वशुर","śvaśura"]] },
+  { en: "mother-in-law", g: "In-laws", f: [["श्वश्रू","śvaśrū"]] },
+  { en: "son-in-law", g: "In-laws", f: [["जामाता","jāmātā"]] },
+  { en: "daughter-in-law", g: "In-laws", f: [["स्नुषा","snuṣā"]] },
+  { en: "husband's younger brother", g: "In-laws", f: [["देवर","devara"]] },
+  { en: "husband's sister", g: "In-laws", f: [["ननान्दृ","nanāndṛ"]] },
+  { en: "brother's wife", g: "In-laws", f: [["भ्रातृजाया","bhrātṛjāyā"]] },
+  { en: "paternal uncle's son", g: "Cousin", f: [["पितृव्यपुत्र","pitṛvyaputra"]] }
+];
+
+const TIME = [
+  { en: "1:15, quarter past one (owner-supplied)", g: "Time", f: [["सपाद-एकवादनम्","sapāda-ekavādanam"]] },
+  { en: "1:30, half past one (owner-supplied)", g: "Time", f: [["सार्ध-एकवादनम्","sārdha-ekavādanam"]] },
+  { en: "2:30, half past two (owner-supplied)", g: "Time", f: [["सार्ध-द्विवादनम्","sārdha-dvivādanam"]] },
+  { en: "5:30, half past five (owner-supplied)", g: "Time", f: [["सार्ध-पञ्चवादनम्","sārdha-pañcavādanam"]] },
+  { en: "10:30, half past ten (owner-supplied)", g: "Time", f: [["सार्ध-दशवादनम्","sārdha-daśavādanam"]] },
+  { en: "1:45, quarter to two (owner-supplied)", g: "Time", f: [["पादोन-द्विवादनम्","pādona-dvivādanam"]] },
+  { en: "2:45, quarter to three (owner-supplied)", g: "Time", f: [["पादोन-त्रिवादनम्","pādona-trivādanam"]] },
+  { en: "5:45, quarter to six (owner-supplied)", g: "Time", f: [["पादोन-षड्वादनम्","pādona-ṣaḍvādanam"]] },
+  { en: "11:45, quarter to twelve (owner-supplied)", g: "Time", f: [["पादोन-द्वादशवादनम्","pādona-dvādaśavādanam"]] }
+];
+
+// Pronouns tab: pronoun rows from chart 595 (Samskritabharati s2s S1). Cells use only the verb data above,
+// by form index: 0 present, 1 I, 2 we, 3 imperative, 4 past masc, 5 past fem. Other pronouns are skipped.
+const PRON_CELLS = [
+  { label: "I", d: "अहम्", i: "aham", k: 1 },
+  { label: "we", d: "वयम्", i: "vayam", k: 2 },
+  { label: "he, masc. (saḥ), present", d: "सः", i: "saḥ", k: 0 },
+  { label: "he, masc. (saḥ), imperative", d: "सः", i: "saḥ", k: 3 },
+  { label: "he, masc. (saḥ), past masc.", d: "सः", i: "saḥ", k: 4 },
+  { label: "she (sā), present", d: "सा", i: "sā", k: 0 },
+  { label: "she (sā), imperative", d: "सा", i: "sā", k: 3 },
+  { label: "she (sā), past fem.", d: "सा", i: "sā", k: 5 },
+  { label: "this, masc. (eṣaḥ), present", d: "एषः", i: "eṣaḥ", k: 0 },
+  { label: "this, masc. (eṣaḥ), imperative", d: "एषः", i: "eṣaḥ", k: 3 },
+  { label: "this, masc. (eṣaḥ), past masc.", d: "एषः", i: "eṣaḥ", k: 4 },
+  { label: "this, fem. (eṣā), present", d: "एषा", i: "eṣā", k: 0 },
+  { label: "this, fem. (eṣā), imperative", d: "एषा", i: "eṣā", k: 3 },
+  { label: "this, fem. (eṣā), past fem.", d: "एषा", i: "eṣā", k: 5 },
+  { label: "that, neuter (tat), present", d: "तत्", i: "tat", k: 0 },
+  { label: "that, neuter (tat), imperative", d: "तत्", i: "tat", k: 3 },
+  { label: "this, neuter (etat), present", d: "एतत्", i: "etat", k: 0 },
+  { label: "this, neuter (etat), imperative", d: "एतत्", i: "etat", k: 3 }
+];
+// Numbers tab: 1-40 as cardinal stems/forms from en.wikibooks.org/wiki/Sanskrit/Numbers (first listed variant for 19, 29, 39).
+const NUMBERS_ALL = [
+  { en: "1 - one", g: "Numbers 1-10", f: [["एकः","ekaḥ"]] },
+  { en: "2 - two", g: "Numbers 1-10", f: [["द्वौ","dvau"]] },
+  { en: "3 - three", g: "Numbers 1-10", f: [["त्रयः","trayaḥ"]] },
+  { en: "4 - four", g: "Numbers 1-10", f: [["चत्वारः","catvāraḥ"]] },
+  { en: "5 - five", g: "Numbers 1-10", f: [["पञ्च","pañca"]] },
+  { en: "6 - six", g: "Numbers 1-10", f: [["षट्","ṣaṭ"]] },
+  { en: "7 - seven", g: "Numbers 1-10", f: [["सप्त","sapta"]] },
+  { en: "8 - eight", g: "Numbers 1-10", f: [["अष्ट","aṣṭa"]] },
+  { en: "9 - nine", g: "Numbers 1-10", f: [["नव","nava"]] },
+  { en: "10 - ten", g: "Numbers 1-10", f: [["दश","daśa"]] },
+  { en: "11 - eleven", g: "Numbers 11-20", f: [["एकादश","ekādaśa"]] },
+  { en: "12 - twelve", g: "Numbers 11-20", f: [["द्वादश","dvādaśa"]] },
+  { en: "13 - thirteen", g: "Numbers 11-20", f: [["त्रयोदश","trayodaśa"]] },
+  { en: "14 - fourteen", g: "Numbers 11-20", f: [["चतुर्दश","caturdaśa"]] },
+  { en: "15 - fifteen", g: "Numbers 11-20", f: [["पञ्चदश","pañcadaśa"]] },
+  { en: "16 - sixteen", g: "Numbers 11-20", f: [["षोडश","ṣoḍaśa"]] },
+  { en: "17 - seventeen", g: "Numbers 11-20", f: [["सप्तदश","saptadaśa"]] },
+  { en: "18 - eighteen", g: "Numbers 11-20", f: [["अष्टादश","aṣṭādaśa"]] },
+  { en: "19 - nineteen", g: "Numbers 11-20", f: [["नवदश","navadaśa"]] },
+  { en: "20 - twenty", g: "Numbers 11-20", f: [["विंशति","viṃśati"]] },
+  { en: "21 - twenty-one", g: "Numbers 21-30", f: [["एकविंशति","ekaviṃśati"]] },
+  { en: "22 - twenty-two", g: "Numbers 21-30", f: [["द्वाविंशति","dvāviṃśati"]] },
+  { en: "23 - twenty-three", g: "Numbers 21-30", f: [["त्रयोविंशति","trayoviṃśati"]] },
+  { en: "24 - twenty-four", g: "Numbers 21-30", f: [["चतुर्विंशति","caturviṃśati"]] },
+  { en: "25 - twenty-five", g: "Numbers 21-30", f: [["पञ्चविंशति","pañcaviṃśati"]] },
+  { en: "26 - twenty-six", g: "Numbers 21-30", f: [["षड्विंशति","ṣaḍviṃśati"]] },
+  { en: "27 - twenty-seven", g: "Numbers 21-30", f: [["सप्तविंशति","saptaviṃśati"]] },
+  { en: "28 - twenty-eight", g: "Numbers 21-30", f: [["अष्टाविंशति","aṣṭāviṃśati"]] },
+  { en: "29 - twenty-nine", g: "Numbers 21-30", f: [["नवविंशति","navaviṃśati"]] },
+  { en: "30 - thirty", g: "Numbers 21-30", f: [["त्रिंशत्","triṃśat"]] },
+  { en: "31 - thirty-one", g: "Numbers 31-40", f: [["एकत्रिंशत्","ekatriṃśat"]] },
+  { en: "32 - thirty-two", g: "Numbers 31-40", f: [["द्वात्रिंशत्","dvātriṃśat"]] },
+  { en: "33 - thirty-three", g: "Numbers 31-40", f: [["त्रयस्त्रिंशत्","trayastriṃśat"]] },
+  { en: "34 - thirty-four", g: "Numbers 31-40", f: [["चतुस्त्रिंशत्","catustriṃśat"]] },
+  { en: "35 - thirty-five", g: "Numbers 31-40", f: [["पञ्चत्रिंशत्","pañcatriṃśat"]] },
+  { en: "36 - thirty-six", g: "Numbers 31-40", f: [["षट्त्रिंशत्","ṣaṭtriṃśat"]] },
+  { en: "37 - thirty-seven", g: "Numbers 31-40", f: [["सप्तत्रिंशत्","saptatriṃśat"]] },
+  { en: "38 - thirty-eight", g: "Numbers 31-40", f: [["अष्टात्रिंशत्","aṣṭātriṃśat"]] },
+  { en: "39 - thirty-nine", g: "Numbers 31-40", f: [["एकोनचत्वारिंशत्","ekonacatvāriṃśat"]] },
+  { en: "40 - forty", g: "Numbers 31-40", f: [["चत्वारिंशत्","catvāriṃśat"]] }
+];
+// Four groups of ten, in order. Digit and English name stay visible; each row's Sanskrit is revealed by click or Show.
+const NUM_GROUPS = [0, 1, 2, 3].map(r => ({ en: `${r * 10 + 1} - ${r * 10 + 10}`, g: "Numbers", rows: NUMBERS_ALL.slice(r * 10, r * 10 + 10) }));
+const numShown = new Set(); // rows already revealed in the current group (Numbers tab)
+
+// Body tab: nominative singular, from en.wiktionary.org entries (each word looked up individually). Toe left out: no separate sourced word.
+const BODY = [
+  { en: "head", g: "Body parts (nominative singular)", f: [["शिरः","śiraḥ"]] },
+  { en: "hair", g: "Body parts (nominative singular)", f: [["केशः","keśaḥ"]] },
+  { en: "eye", g: "Body parts (nominative singular)", f: [["नेत्रम्","netram"]] },
+  { en: "ear", g: "Body parts (nominative singular)", f: [["कर्णः","karṇaḥ"]] },
+  { en: "nose", g: "Body parts (nominative singular)", f: [["नासिका","nāsikā"]] },
+  { en: "mouth", g: "Body parts (nominative singular)", f: [["मुखम्","mukham"]] },
+  { en: "tooth", g: "Body parts (nominative singular)", f: [["दन्तः","dantaḥ"]] },
+  { en: "tongue", g: "Body parts (nominative singular)", f: [["जिह्वा","jihvā"]] },
+  { en: "face", g: "Body parts (nominative singular)", f: [["वदनम्","vadanam"]] },
+  { en: "neck", g: "Body parts (nominative singular)", f: [["ग्रीवा","grīvā"]] },
+  { en: "shoulder", g: "Body parts (nominative singular)", f: [["स्कन्धः","skandhaḥ"]] },
+  { en: "arm", g: "Body parts (nominative singular)", f: [["बाहुः","bāhuḥ"]] },
+  { en: "hand", g: "Body parts (nominative singular)", f: [["हस्तः","hastaḥ"]] },
+  { en: "finger", g: "Body parts (nominative singular)", f: [["अङ्गुलिः","aṅguliḥ"]] },
+  { en: "chest", g: "Body parts (nominative singular)", f: [["वक्षः","vakṣaḥ"]] },
+  { en: "back", g: "Body parts (nominative singular)", f: [["पृष्ठम्","pṛṣṭham"]] },
+  { en: "stomach", g: "Body parts (nominative singular)", f: [["उदरम्","udaram"]] },
+  { en: "leg (lower leg, shank)", g: "Body parts (nominative singular)", f: [["जङ्घा","jaṅghā"]] },
+  { en: "knee", g: "Body parts (nominative singular)", f: [["जानु","jānu"]] },
+  { en: "foot", g: "Body parts (nominative singular)", f: [["पादः","pādaḥ"]] },
+  { en: "skin", g: "Body parts (nominative singular)", f: [["त्वक्","tvak"]] }
+];
+
+// Tabs share one card. Each tab has its own list and position.
+const TABS = {
+  words: { items: VERBS, active: ACTIVE_FORMS, label: i => FORM_LABELS[i], word: "verb" },
+  rel:   { items: RELS,  active: 1,            label: i => "Sanskrit",     word: "term" },
+  time:  { items: TIME,  active: 1,            label: i => "Sanskrit",     word: "term" },
+  pron:  { items: VERBS, active: PRON_CELLS.length, label: i => PRON_CELLS[i].label, word: "verb" },
+  num:   { items: NUM_GROUPS, active: 10,     label: i => "",             word: "group" },
+  body:  { items: BODY, active: 1,            label: i => "Sanskrit",     word: "word" }
+};
+let mode = "words";
 let index = 0;
-let revealed = 0; // how many forms are shown for the current verb (0..8)
+let revealed = 0; // how many forms are shown for the current card
 
 const el = id => document.getElementById(id);
 
 function render() {
-  const v = VERBS[index];
-  el("count").textContent = `${index + 1} / ${VERBS.length}`;
+  const t = TABS[mode];
+  const v = t.items[index];
+  el("tab-words").classList.toggle("active", mode === "words");
+  el("tab-rel").classList.toggle("active", mode === "rel");
+  el("tab-time").classList.toggle("active", mode === "time");
+  el("tab-pron").classList.toggle("active", mode === "pron");
+  el("tab-num").classList.toggle("active", mode === "num");
+  el("tab-body").classList.toggle("active", mode === "body");
+  el("count").textContent = (mode === "pron" ? "Pronouns (verb forms from the data) - " : mode !== "words" ? `${v.g} - ` : "") + `${index + 1} / ${t.items.length}`;
   el("english").textContent = v.en;
 
   const rows = [];
-  for (let i = 0; i < ACTIVE_FORMS; i++) {
-    const [deva, iast] = v.f[i];
+  for (let i = 0; i < t.active; i++) {
+    if (mode === "num") {
+      const r = v.rows[i], [d, s] = r.f[0], [digit, name] = r.en.split(" - ");
+      if (numShown.has(i)) rows.push(`<div class="form"><span class="label">${digit} - ${name}</span><span class="deva">${d}</span><span class="iast">${s}</span></div>`);
+      else rows.push(`<div class="prompt" data-row="${i}"><span class="label">${digit}</span><span class="question">${name}</span><span class="answer-box">Say it, then Show</span></div>`);
+      continue;
+    }
+    let deva, iast;
+    if (mode === "pron") { const c = PRON_CELLS[i], w = v.f[c.k]; deva = c.d + " " + w[0]; iast = c.i + " " + w[1]; }
+    else [deva, iast] = v.f[i];
     if (i < revealed) {
-      rows.push(`<div class="form"><span class="label">${FORM_LABELS[i]}</span><span class="deva">${deva}</span><span class="iast">${iast}</span></div>`);
+      rows.push(`<div class="form${mode === "rel" || mode === "time" || mode === "body" ? " present" : ""}"><span class="label">${t.label(i)}</span><span class="deva">${deva}</span><span class="iast">${iast}</span></div>`);
     } else {
       // Question visible, answer hidden. Click the row or Show to reveal it.
-      rows.push(`<div class="prompt" data-row="${i}"><span class="label">${FORM_LABELS[i]}</span><span class="question">${v.en}</span><span class="answer-box">Say it, then Show</span></div>`);
+      rows.push(`<div class="prompt" data-row="${i}"><span class="label">${t.label(i)}</span><span class="question">${v.en}</span><span class="answer-box">Say it, then Show</span></div>`);
     }
   }
   el("forms").innerHTML = rows.join("");
   el("forms").querySelectorAll(".prompt").forEach(p => p.addEventListener("click", () => {
-    revealed = Math.max(revealed, Number(p.dataset.row) + 1); render();
+    if (mode === "num") { numShown.add(Number(p.dataset.row)); revealed = numShown.size; }
+    else revealed = Math.max(revealed, Number(p.dataset.row) + 1);
+    render();
   }));
 
-  el("show").disabled = revealed >= ACTIVE_FORMS;
-  el("show").innerHTML = revealed >= ACTIVE_FORMS
+  el("show").disabled = revealed >= t.active;
+  el("show").innerHTML = revealed >= t.active
     ? '<span class="full">All forms shown</span><span class="short">All shown</span>'
     : '<span class="full">Show next form</span><span class="short">Show</span>';
   el("prev").disabled = index === 0;
-  el("next").disabled = index === VERBS.length - 1;
+  el("next").disabled = index === t.items.length - 1;
 }
 
-function showNext() { if (revealed < ACTIVE_FORMS) { revealed++; render(); } }
-function next() { if (index < VERBS.length - 1) { index++; revealed = 0; render(); } }
-function prev() { if (index > 0) { index--; revealed = 0; render(); } }
-function restart() { shuffle(VERBS); index = 0; revealed = 0; render(); }
+// The page never scrolls: the forms area scrolls inside the card. Back to its top on a tab or card change.
+function keepTop() { el("forms").scrollTop = 0; }
+function showNext() {
+  if (revealed >= TABS[mode].active) return;
+  if (mode === "num") { numShown.add([...Array(10).keys()].find(i => !numShown.has(i))); revealed = numShown.size; }
+  else revealed++;
+  render();
+}
+function next() { if (index < TABS[mode].items.length - 1) { index++; revealed = 0; numShown.clear(); render(); keepTop(); } }
+function prev() { if (index > 0) { index--; revealed = 0; numShown.clear(); render(); keepTop(); } }
+function restart() { if (mode !== "num") shuffle(TABS[mode].items); index = 0; revealed = 0; numShown.clear(); render(); }
+function setMode(m) { mode = m; index = 0; revealed = 0; numShown.clear(); render(); keepTop(); }
 
 el("show").addEventListener("click", showNext);
 el("next").addEventListener("click", next);
 el("prev").addEventListener("click", prev);
 el("restart").addEventListener("click", restart);
+el("tab-words").addEventListener("click", () => setMode("words"));
+el("tab-rel").addEventListener("click", () => setMode("rel"));
+el("tab-time").addEventListener("click", () => setMode("time"));
+el("tab-pron").addEventListener("click", () => setMode("pron"));
+el("tab-num").addEventListener("click", () => setMode("num"));
+el("tab-body").addEventListener("click", () => setMode("body"));
 
 document.addEventListener("keydown", e => {
   if (e.key === " ") { e.preventDefault(); showNext(); }
@@ -184,6 +395,7 @@ document.addEventListener("keydown", e => {
 });
 
 shuffle(VERBS);
+shuffle(RELS);
 render();
 </script>
 </body>
