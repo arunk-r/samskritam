@@ -13,7 +13,7 @@
           box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: center; }
   .count { color: #6b7385; font-size: 14px; margin-bottom: 14px; flex: 0 0 auto; }
   .letter-box { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; margin-bottom: 18px; }
-  .letter { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 160px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+  .letter { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 84px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
   .roman { color: #3b6e3b; font-size: 22px; font-weight: 600; min-height: 1.4em; margin-top: 8px; }
   .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
   button { font-size: 16px; padding: 10px 14px; min-width: 0; border: 0; border-radius: 8px; cursor: pointer;
@@ -21,15 +21,17 @@
   button.primary { background: #2d6cdf; color: #fff; }
   button:disabled { opacity: .4; cursor: default; }
   button:hover:not(:disabled) { filter: brightness(0.96); }
+  .letter .cur { color: #2d6cdf; }
   .hint { color: #8a92a3; font-size: 13px; margin-top: 16px; }
   @media (max-width: 600px) {
     body { padding: 0; }
     .card { height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; padding: 16px 12px; }
     .buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .buttons button { font-size: 13px; padding: 10px 2px; white-space: nowrap; }
-    .letter { font-size: 120px; }
+    .letter { font-size: 64px; gap: 10px; }
     .roman { font-size: 18px; }
-    .hint { display: none; }
+    .letter .cur { color: #2d6cdf; }
+  .hint { display: none; }
   }
 </style>
 </head>
@@ -52,14 +54,14 @@
 <script>
 // 14 vowels + anusvara + visarga, 33 consonants, 3 conjuncts. Each: [Devanagari, romanization].
 const LETTERS = [
-  ["अ","a"],["आ","ā"],["इ","i"],["ई","ī"],["उ","u"],["ऊ","ū"],["ऋ","ṛ"],["ॠ","ṝ"],["ऌ","ḷ"],["ॡ","ḹ"],["ए","ē"],["ऐ","ai"],["ओ","ō"],["औ","au"],["अं","aṃ"],["अः","aḥ"],
-  ["क","ka"],["ख","kha"],["ग","ga"],["घ","gha"],["ङ","ṅa"],
-  ["च","ca"],["छ","cha"],["ज","ja"],["झ","jha"],["ञ","ña"],
-  ["ट","ṭa"],["ठ","ṭha"],["ड","ḍa"],["ढ","ḍha"],["ण","ṇa"],
-  ["त","ta"],["थ","tha"],["द","da"],["ध","dha"],["न","na"],
-  ["प","pa"],["फ","pha"],["ब","ba"],["भ","bha"],["म","ma"],
-  ["य","ya"],["र","ra"],["ल","la"],["व","va"],["श","śa"],["ष","ṣa"],["स","sa"],["ह","ha"],
-  ["क्ष","kṣa"],["त्र","tra"],["ज्ञ","jña"]
+  ["अ","a","vowel"],["आ","ā","vowel"],["इ","i","vowel"],["ई","ī","vowel"],["उ","u","vowel"],["ऊ","ū","vowel"],["ऋ","ṛ","vowel"],["ॠ","ṝ","vowel"],["ऌ","ḷ","vowel"],["ॡ","ḹ","vowel"],["ए","ē","vowel"],["ऐ","ai","vowel"],["ओ","ō","vowel"],["औ","au","vowel"],["अं","aṃ","vowel"],["अः","aḥ","vowel"],
+  ["क","ka","ka"],["ख","kha","ka"],["ग","ga","ka"],["घ","gha","ka"],["ङ","ṅa","ka"],
+  ["च","ca","ca"],["छ","cha","ca"],["ज","ja","ca"],["झ","jha","ca"],["ञ","ña","ca"],
+  ["ट","ṭa","tta"],["ठ","ṭha","tta"],["ड","ḍa","tta"],["ढ","ḍha","tta"],["ण","ṇa","tta"],
+  ["त","ta","ta"],["थ","tha","ta"],["द","da","ta"],["ध","dha","ta"],["न","na","ta"],
+  ["प","pa","pa"],["फ","pha","pa"],["ब","ba","pa"],["भ","bha","pa"],["म","ma","pa"],
+  ["य","ya","ya"],["र","ra","ya"],["ल","la","ya"],["व","va","ya"],["श","śa","ya"],["ष","ṣa","ya"],["स","sa","ya"],["ह","ha","ya"],
+  ["क्ष","kṣa","conjunct"],["त्र","tra","conjunct"],["ज्ञ","jña","conjunct"]
 ];
 
 // Fisher-Yates: random order, each letter exactly once per pass.
@@ -77,10 +79,11 @@ let revealed = false;
 const el = id => document.getElementById(id);
 
 function render() {
-  const [d, r] = LETTERS[index];
+  const cur = LETTERS[index];
+  const members = ORIGINAL.filter(l => l[2] === cur[2]);
   el("count").textContent = `${index + 1} / ${LETTERS.length}`;
-  el("letter").textContent = d;
-  el("roman").textContent = revealed ? r : "";
+  el("letter").innerHTML = members.map(l => `<span class="${l === cur ? "cur" : ""}">${l[0]}</span>`).join(" ");
+  el("roman").textContent = revealed ? members.map(l => l[1]).join("  ·  ") : "";
   el("show").disabled = revealed;
   el("prev").disabled = index === 0;
   el("next").disabled = index === LETTERS.length - 1;
@@ -103,6 +106,7 @@ document.addEventListener("keydown", e => {
   else if (e.key === "ArrowLeft") prev();
 });
 
+const ORIGINAL = LETTERS.slice();
 shuffle(LETTERS);
 render();
 </script>
