@@ -13,7 +13,7 @@
           box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: center; }
   .count { color: #6b7385; font-size: 14px; margin-bottom: 14px; flex: 0 0 auto; }
   .letter-box { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; margin-bottom: 18px; }
-  .letter { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 84px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+  .letter { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 160px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
   .roman { color: #3b6e3b; font-size: 22px; font-weight: 600; min-height: 1.4em; margin-top: 8px; }
   .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
   button { font-size: 16px; padding: 10px 14px; min-width: 0; border: 0; border-radius: 8px; cursor: pointer;
@@ -21,16 +21,22 @@
   button.primary { background: #2d6cdf; color: #fff; }
   button:disabled { opacity: .4; cursor: default; }
   button:hover:not(:disabled) { filter: brightness(0.96); }
-  .letter .cur { color: #2d6cdf; }
+  .group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; margin-top: 18px; min-height: 90px; }
+  .g-item { display: flex; flex-direction: column; align-items: center; }
+  .g-letter { font-size: 64px; font-weight: 700; font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; }
+  .g-roman { font-size: 18px; color: #3b6e3b; }
   .hint { color: #8a92a3; font-size: 13px; margin-top: 16px; }
   @media (max-width: 600px) {
     body { padding: 0; }
     .card { height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; padding: 16px 12px; }
     .buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .buttons button { font-size: 13px; padding: 10px 2px; white-space: nowrap; }
-    .letter { font-size: 64px; gap: 10px; }
+    .letter { font-size: 120px; }
     .roman { font-size: 18px; }
-    .letter .cur { color: #2d6cdf; }
+    .group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; margin-top: 18px; min-height: 90px; }
+  .g-item { display: flex; flex-direction: column; align-items: center; }
+  .g-letter { font-size: 64px; font-weight: 700; font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; }
+  .g-roman { font-size: 18px; color: #3b6e3b; }
   .hint { display: none; }
   }
 </style>
@@ -41,6 +47,7 @@
   <div class="letter-box" id="box">
     <div class="letter" id="letter"></div>
     <div class="roman" id="roman"></div>
+    <div class="group" id="group"></div>
   </div>
   <div class="buttons">
     <button id="prev">&larr; Previous</button>
@@ -82,8 +89,9 @@ function render() {
   const cur = LETTERS[index];
   const members = ORIGINAL.filter(l => l[2] === cur[2]);
   el("count").textContent = `${index + 1} / ${LETTERS.length}`;
-  el("letter").innerHTML = members.map(l => `<span class="${l === cur ? "cur" : ""}">${l[0]}</span>`).join(" ");
-  el("roman").textContent = revealed ? members.map(l => l[1]).join("  ·  ") : "";
+  el("letter").textContent = cur[0];
+  el("roman").textContent = revealed ? cur[1] : "";
+  el("group").innerHTML = revealed ? members.filter(l => l !== cur).map(l => `<span class="g-item"><span class="g-letter">${l[0]}</span><span class="g-roman">${l[1]}</span></span>`).join("") : "";
   el("show").disabled = revealed;
   el("prev").disabled = index === 0;
   el("next").disabled = index === LETTERS.length - 1;
