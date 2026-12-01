@@ -12,10 +12,10 @@
   .card { background: #fff; width: 100%; max-width: 760px; min-width: 0; box-sizing: border-box; height: calc(100vh - 32px); height: calc(100dvh - 32px); display: flex; flex-direction: column; border-radius: 14px; padding: 28px 26px;
           box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: center; }
   .count { color: #6b7385; font-size: 14px; margin-bottom: 14px; }
-  .syllables { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: center; cursor: pointer; }
+  .syllables { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-content: center; cursor: pointer; }
   .syl { border-radius: 12px; padding: 12px 6px; background: #f7f9fc; }
-  .syl .deva { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 96px; font-weight: 700; line-height: 1.6; padding-top: 0.1em; }
-  .syl .roman { font-size: 24px; color: #3b6e3b; min-height: 1.4em; }
+  .syl .deva { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 68px; font-weight: 700; line-height: 1.6; padding-top: 0.1em; }
+  .syl .roman { font-size: 20px; color: #3b6e3b; min-height: 1.4em; }
   .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 18px; }
   button { font-size: 16px; padding: 10px 14px; min-width: 0; border: 0; border-radius: 8px; cursor: pointer;
            background: #e7ebf3; color: #1d2330; }
@@ -26,7 +26,8 @@
   @media (max-width: 600px) {
     body { padding: 0; }
     .card { height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; padding: 16px 12px; }
-    .syl .deva { font-size: 56px; }
+    .syllables { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .syl .deva { font-size: 44px; }
     .syl .roman { font-size: 16px; }
     .buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .buttons button { font-size: 13px; padding: 10px 2px; white-space: nowrap; }
@@ -42,6 +43,10 @@
     <div class="syl"><div class="deva" id="d1"></div><div class="roman" id="r1"></div></div>
     <div class="syl"><div class="deva" id="d2"></div><div class="roman" id="r2"></div></div>
     <div class="syl"><div class="deva" id="d3"></div><div class="roman" id="r3"></div></div>
+    <div class="syl"><div class="deva" id="d4"></div><div class="roman" id="r4"></div></div>
+    <div class="syl"><div class="deva" id="d5"></div><div class="roman" id="r5"></div></div>
+    <div class="syl"><div class="deva" id="d6"></div><div class="roman" id="r6"></div></div>
+    <div class="syl"><div class="deva" id="d7"></div><div class="roman" id="r7"></div></div>
   </div>
   <div class="buttons">
     <button id="prev">&larr; Previous</button>
@@ -77,7 +82,7 @@ function shuffle(arr) {
   return arr;
 }
 
-const PER_CARD = 4;
+const PER_CARD = 8;
 let cards = [];
 let index = 0;
 let revealed = false;
