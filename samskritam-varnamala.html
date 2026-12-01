@@ -25,6 +25,7 @@
   .g-item { display: flex; flex-direction: column; align-items: center; }
   .g-letter { font-size: 64px; font-weight: 700; font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; }
   .g-roman { font-size: 18px; color: #3b6e3b; }
+  .g-cur .g-letter { color: #2d6cdf; }
   .hint { color: #8a92a3; font-size: 13px; margin-top: 16px; }
   @media (max-width: 600px) {
     body { padding: 0; }
@@ -37,6 +38,7 @@
   .g-item { display: flex; flex-direction: column; align-items: center; }
   .g-letter { font-size: 64px; font-weight: 700; font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; }
   .g-roman { font-size: 18px; color: #3b6e3b; }
+  .g-cur .g-letter { color: #2d6cdf; }
   .hint { display: none; }
   }
 </style>
@@ -91,7 +93,7 @@ function render() {
   el("count").textContent = `${index + 1} / ${LETTERS.length}`;
   el("letter").textContent = cur[0];
   el("roman").textContent = revealed ? cur[1] : "";
-  el("group").innerHTML = revealed ? members.filter(l => l !== cur).map(l => `<span class="g-item"><span class="g-letter">${l[0]}</span><span class="g-roman">${l[1]}</span></span>`).join("") : "";
+  el("group").innerHTML = revealed ? members.map(l => `<span class="g-item${l === cur ? " g-cur" : ""}"><span class="g-letter">${l[0]}</span><span class="g-roman">${l[1]}</span></span>`).join("") : "";
   el("show").disabled = revealed;
   el("prev").disabled = index === 0;
   el("next").disabled = index === LETTERS.length - 1;
