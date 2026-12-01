@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Samskrutam">
+<title>Samskrutam - Gunitākṣara</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 16px;
+         background: #f4f6fa; font-family: "Segoe UI", system-ui, sans-serif; color: #1d2330; }
+  .card { background: #fff; width: 100%; max-width: 760px; min-width: 0; box-sizing: border-box; height: calc(100vh - 32px); height: calc(100dvh - 32px); display: flex; flex-direction: column; border-radius: 14px; padding: 28px 26px;
+          box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: center; }
+  .count { color: #6b7385; font-size: 14px; margin-bottom: 14px; }
+  .syllables { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: center; cursor: pointer; }
+  .syl { border-radius: 12px; padding: 12px 6px; background: #f7f9fc; }
+  .syl .deva { font-family: "Nirmala UI", "Noto Sans Devanagari", "Mangal", sans-serif; font-size: 96px; font-weight: 700; line-height: 1.6; padding-top: 0.1em; }
+  .syl .roman { font-size: 24px; color: #3b6e3b; min-height: 1.4em; }
+  .buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 18px; }
+  button { font-size: 16px; padding: 10px 14px; min-width: 0; border: 0; border-radius: 8px; cursor: pointer;
+           background: #e7ebf3; color: #1d2330; }
+  button.primary { background: #2d6cdf; color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:hover:not(:disabled) { filter: brightness(0.96); }
+  .hint { color: #8a92a3; font-size: 13px; margin-top: 16px; }
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { height: 100vh; height: 100dvh; border-radius: 0; box-shadow: none; padding: 16px 12px; }
+    .syl .deva { font-size: 56px; }
+    .syl .roman { font-size: 16px; }
+    .buttons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .buttons button { font-size: 13px; padding: 10px 2px; white-space: nowrap; }
+    .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="count" id="count"></div>
+  <div class="syllables" id="box">
+    <div class="syl"><div class="deva" id="d0"></div><div class="roman" id="r0"></div></div>
+    <div class="syl"><div class="deva" id="d1"></div><div class="roman" id="r1"></div></div>
+    <div class="syl"><div class="deva" id="d2"></div><div class="roman" id="r2"></div></div>
+    <div class="syl"><div class="deva" id="d3"></div><div class="roman" id="r3"></div></div>
+  </div>
+  <div class="buttons">
+    <button id="prev">&larr; Previous</button>
+    <button class="primary" id="show">Show</button>
+    <button class="primary" id="next">Next &rarr;</button>
+    <button id="restart">Restart</button>
+  </div>
+  <div class="hint">Say each syllable aloud, then press Show. Keys: Space = Show, &rarr; = Next, &larr; = Previous.</div>
+</div>
+
+<script>
+// Gunitākṣara: each consonant with each vowel sign (the inherent a is the consonant alone).
+// Each item: [Devanagari, romanization].
+const CONSONANTS = [["क","ka"],["ख","kha"],["ग","ga"],["घ","gha"],["ङ","ṅa"],["च","ca"],["छ","cha"],["ज","ja"],["झ","jha"],["ञ","ña"],["ट","ṭa"],["ठ","ṭha"],["ड","ḍa"],["ढ","ḍha"],["ण","ṇa"],["त","ta"],["थ","tha"],["द","da"],["ध","dha"],["न","na"],["प","pa"],["फ","pha"],["ब","ba"],["भ","bha"],["म","ma"],["य","ya"],["र","ra"],["ल","la"],["व","va"],["श","śa"],["ष","ṣa"],["स","sa"],["ह","ha"]];
+
+// Vowel signs: [Devanagari sign, romanization ending for the consonant + a]
+const SIGNS = [["", "a"], ["ा", "ā"], ["ि", "i"], ["ी", "ī"], ["ु", "u"], ["ू", "ū"], ["ृ", "ṛ"], ["े", "ē"], ["ै", "ai"], ["ो", "ō"], ["ौ", "au"], ["ं", "aṃ"], ["ः", "aḥ"]];
+
+const ITEMS = [];
+for (const [d, r] of CONSONANTS) {
+  const stem = r.slice(0, -1); // "ka" -> "k"
+  for (const [sign, end] of SIGNS) {
+    ITEMS.push([d + sign, stem + end]);
+  }
+}
+
+// Fisher-Yates: random order, each syllable exactly once per pass.
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+const PER_CARD = 4;
+let cards = [];
+let index = 0;
+let revealed = false;
+
+const el = id => document.getElementById(id);
+
+function buildCards() {
+  shuffle(ITEMS);
+  cards = [];
+  for (let i = 0; i < ITEMS.length; i += PER_CARD) cards.push(ITEMS.slice(i, i + PER_CARD));
+}
+
+function render() {
+  const card = cards[index];
+  el("count").textContent = `${index + 1} / ${cards.length}`;
+  for (let k = 0; k < PER_CARD; k++) {
+    const item = card[k];
+    el("d" + k).textContent = item ? item[0] : "";
+    el("r" + k).textContent = item && revealed ? item[1] : "";
+  }
+  el("show").disabled = revealed;
+  el("prev").disabled = index === 0;
+  el("next").disabled = index === cards.length - 1;
+}
+
+function showNext() { if (!revealed) { revealed = true; render(); } }
+function next() { if (index < cards.length - 1) { index++; revealed = false; render(); } }
+function prev() { if (index > 0) { index--; revealed = false; render(); } }
+function restart() { buildCards(); index = 0; revealed = false; render(); }
+
+el("show").addEventListener("click", showNext);
+el("box").addEventListener("click", showNext);
+el("next").addEventListener("click", next);
+el("prev").addEventListener("click", prev);
+el("restart").addEventListener("click", restart);
+
+document.addEventListener("keydown", e => {
+  if (e.key === " ") { e.preventDefault(); showNext(); }
+  else if (e.key === "ArrowRight") next();
+  else if (e.key === "ArrowLeft") prev();
+});
+
+restart();
+</script>
+</body>
+</html>
