@@ -11,22 +11,23 @@
 <style>
   body { margin: 0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 16px;
          background: #f4f6fa; font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif; color: #1d2330; }
-  .card { background: #fff; width: 100%; max-width: 760px; min-width: 0; box-sizing: border-box; border-radius: 14px; padding: 28px 26px;
-          box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: center; }
-  h1 { font-size: 22px; margin: 0 0 6px; }
-  .intro { color: #6b7385; font-size: 14px; margin-bottom: 16px; }
-  .show-all { font-size: 16px; padding: 10px 28px; border: 0; border-radius: 8px; cursor: pointer; background: #2d6cdf; color: #fff; margin-bottom: 24px; }
+  .card { background: #fff; width: 100%; max-width: 1000px; min-width: 0; box-sizing: border-box; border-radius: 14px; padding: 20px 26px;
+          box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: center; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 4px 22px; }
+  h1 { font-size: 22px; margin: 0; flex: 0 0 100%; }
+  .intro { color: #6b7385; font-size: 14px; flex: 0 0 100%; margin-bottom: 6px; }
+  .show-all { font-size: 16px; padding: 10px 28px; border: 0; border-radius: 8px; cursor: pointer; background: #2d6cdf; color: #fff; flex: 0 0 100%; margin-bottom: 10px; }
   .show-all:disabled { opacity: .4; cursor: default; }
   .show-all:hover:not(:disabled) { filter: brightness(0.96); }
-  .pair { margin-bottom: 26px; }
-  .pair-title { color: #6b7385; font-size: 14px; margin-bottom: 10px; }
-  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; }
-  .tile { display: flex; flex-direction: column; align-items: center; min-width: 110px; }
-  .letter { font-size: 96px; font-weight: 700; line-height: 1.5; padding-top: 0.1em; font-family: "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "ITF Devanagari", "Noto Sans Devanagari", "Mangal", sans-serif; }
-  .roman { color: #3b6e3b; font-size: 22px; font-weight: 600; min-height: 1.4em; margin-top: 4px; }
+  .pair { margin-bottom: 8px; }
+  .pair-title { color: #6b7385; font-size: 14px; margin-bottom: 2px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; }
+  .tile { display: flex; flex-direction: column; align-items: center; min-width: 84px; }
+  .letter { font-size: 64px; font-weight: 700; line-height: 1.4; padding-top: 0.1em; font-family: "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "ITF Devanagari", "Noto Sans Devanagari", "Mangal", sans-serif; }
+  .roman { color: #3b6e3b; font-size: 18px; font-weight: 600; min-height: 1.4em; margin-top: 2px; }
   @media (max-width: 600px) {
     body { padding: 0; }
     .card { border-radius: 0; box-shadow: none; padding: 16px 12px; }
+    .pair { flex-basis: 100%; margin-bottom: 14px; }
     .letter { font-size: 80px; }
     .roman { font-size: 18px; }
   }
