@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Samskrutam">
+<title>Samskrutam - Look-alike Letters</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; padding: 16px;
+         background: #f4f6fa; font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif; color: #1d2330; }
+  .card { background: #fff; width: 100%; max-width: 760px; min-width: 0; box-sizing: border-box; border-radius: 14px; padding: 28px 26px;
+          box-shadow: 0 6px 24px rgba(0,0,0,.08); text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .intro { color: #6b7385; font-size: 14px; margin-bottom: 20px; }
+  .pair { margin-bottom: 26px; }
+  .pair-title { color: #6b7385; font-size: 14px; margin-bottom: 10px; }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 22px; }
+  .tile { display: flex; flex-direction: column; align-items: center; min-width: 110px; }
+  .letter { font-size: 96px; font-weight: 700; line-height: 1.5; padding-top: 0.1em; font-family: "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "ITF Devanagari", "Noto Sans Devanagari", "Mangal", sans-serif; }
+  .roman { color: #3b6e3b; font-size: 22px; font-weight: 600; min-height: 1.4em; margin: 4px 0 8px; }
+  button { font-size: 15px; padding: 8px 18px; border: 0; border-radius: 8px; cursor: pointer; background: #2d6cdf; color: #fff; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:hover:not(:disabled) { filter: brightness(0.96); }
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .card { border-radius: 0; box-shadow: none; padding: 16px 12px; }
+    .letter { font-size: 80px; }
+    .roman { font-size: 18px; }
+  }
+
+@media (prefers-color-scheme: dark) {
+  body { background: #111418; color: #e6e9ef; }
+  .card { background: #1c2026; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+  .intro, .pair-title { color: #9aa3b2; }
+  .roman { color: #8fcf8f; }
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Look-alike letters</h1>
+  <div class="intro">Letters that are easy to mix up. Press Show under a letter to see its IAST romanization.</div>
+
+  <div class="pair">
+    <div class="pair-title">ब · व</div>
+    <div class="row">
+      <div class="tile"><div class="letter">ब</div><div class="roman"></div><button data-r="ba">Show</button></div>
+      <div class="tile"><div class="letter">व</div><div class="roman"></div><button data-r="va">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">य · थ</div>
+    <div class="row">
+      <div class="tile"><div class="letter">य</div><div class="roman"></div><button data-r="ya">Show</button></div>
+      <div class="tile"><div class="letter">थ</div><div class="roman"></div><button data-r="tha">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">घ · ध</div>
+    <div class="row">
+      <div class="tile"><div class="letter">घ</div><div class="roman"></div><button data-r="gha">Show</button></div>
+      <div class="tile"><div class="letter">ध</div><div class="roman"></div><button data-r="dha">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">भ · म</div>
+    <div class="row">
+      <div class="tile"><div class="letter">भ</div><div class="roman"></div><button data-r="bha">Show</button></div>
+      <div class="tile"><div class="letter">म</div><div class="roman"></div><button data-r="ma">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">ट · ठ</div>
+    <div class="row">
+      <div class="tile"><div class="letter">ट</div><div class="roman"></div><button data-r="ṭa">Show</button></div>
+      <div class="tile"><div class="letter">ठ</div><div class="roman"></div><button data-r="ṭha">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">ड · ढ</div>
+    <div class="row">
+      <div class="tile"><div class="letter">ड</div><div class="roman"></div><button data-r="ḍa">Show</button></div>
+      <div class="tile"><div class="letter">ढ</div><div class="roman"></div><button data-r="ḍha">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">ज · झ · ञ</div>
+    <div class="row">
+      <div class="tile"><div class="letter">ज</div><div class="roman"></div><button data-r="ja">Show</button></div>
+      <div class="tile"><div class="letter">झ</div><div class="roman"></div><button data-r="jha">Show</button></div>
+      <div class="tile"><div class="letter">ञ</div><div class="roman"></div><button data-r="ña">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">श · ष · स</div>
+    <div class="row">
+      <div class="tile"><div class="letter">श</div><div class="roman"></div><button data-r="śa">Show</button></div>
+      <div class="tile"><div class="letter">ष</div><div class="roman"></div><button data-r="ṣa">Show</button></div>
+      <div class="tile"><div class="letter">स</div><div class="roman"></div><button data-r="sa">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">ए · ऐ</div>
+    <div class="row">
+      <div class="tile"><div class="letter">ए</div><div class="roman"></div><button data-r="ē">Show</button></div>
+      <div class="tile"><div class="letter">ऐ</div><div class="roman"></div><button data-r="ai">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">ओ · औ</div>
+    <div class="row">
+      <div class="tile"><div class="letter">ओ</div><div class="roman"></div><button data-r="ō">Show</button></div>
+      <div class="tile"><div class="letter">औ</div><div class="roman"></div><button data-r="au">Show</button></div>
+    </div>
+  </div>
+
+  <div class="pair">
+    <div class="pair-title">ऋ · ॠ</div>
+    <div class="row">
+      <div class="tile"><div class="letter">ऋ</div><div class="roman"></div><button data-r="ṛ">Show</button></div>
+      <div class="tile"><div class="letter">ॠ</div><div class="roman"></div><button data-r="ṝ">Show</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Show the IAST romanization just below the letter, once per letter.
+document.querySelectorAll(".tile button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.closest(".tile").querySelector(".roman").textContent = btn.dataset.r;
+    btn.disabled = true;
+  });
+});
+</script>
+</body>
+</html>
