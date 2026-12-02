@@ -140,7 +140,7 @@
   </div>
   <button class="show-all" id="show-all">Show</button>
   <a href="index.html" class="home-link">Back</a>
-  <a href="samskritam-lookalikes.html" class="home-link">Reload</a>
+  <a href="samskritam-lookalikes.html" class="home-link" onclick="location.replace(location.pathname+'?r='+Date.now());return false;">Reload</a>
 </div>
 
 <script>
@@ -150,5 +150,6 @@ document.getElementById("show-all").addEventListener("click", e => {
   e.currentTarget.disabled = true;
 });
 </script>
+<script>window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });</script>
 </body>
 </html>

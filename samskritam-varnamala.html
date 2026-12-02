@@ -101,7 +101,7 @@
   </div>
   <div class="hint">Say each letter aloud, then press Show. Keys: Space = Show, &rarr; = Next, &larr; = Previous.</div>
   <a href="index.html" class="home-link">Back</a>
-  <a href="samskritam-varnamala.html" class="home-link">Reload</a>
+  <a href="samskritam-varnamala.html" class="home-link" onclick="location.replace(location.pathname+'?r='+Date.now());return false;">Reload</a>
 </div>
 
 <script>
@@ -164,5 +164,6 @@ const ORIGINAL = LETTERS.slice();
 shuffle(LETTERS);
 render();
 </script>
+<script>window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });</script>
 </body>
 </html>
