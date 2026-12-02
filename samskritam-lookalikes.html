@@ -27,9 +27,11 @@
   @media (max-width: 600px) {
     body { padding: 0; }
     .card { border-radius: 0; box-shadow: none; padding: 16px 12px; }
-    .pair { flex-basis: 100%; margin-bottom: 14px; }
-    .letter { font-size: 80px; }
-    .roman { font-size: 18px; }
+    .card { gap: 4px 10px; }
+    .pair { flex-basis: 46%; margin-bottom: 8px; }
+    .tile { min-width: 56px; }
+    .letter { font-size: 48px; line-height: 1.3; }
+    .roman { font-size: 16px; }
   }
 
 @media (prefers-color-scheme: dark) {
@@ -44,8 +46,6 @@
 <div class="card">
   <h1>Look-alike letters</h1>
   <div class="intro">Letters that are easy to mix up. Press Show to see the IAST romanization under every letter.</div>
-  <button class="show-all" id="show-all">Show</button>
-
   <div class="pair">
     <div class="pair-title">ब · व</div>
     <div class="row">
@@ -135,6 +135,7 @@
       <div class="tile"><div class="letter">ॠ</div><div class="roman" data-r="ṝ"></div></div>
     </div>
   </div>
+  <button class="show-all" id="show-all">Show</button>
 </div>
 
 <script>
